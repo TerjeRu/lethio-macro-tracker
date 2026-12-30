@@ -17,6 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.RestaurantMenu
 import androidx.compose.material.icons.filled.SearchOff
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -89,7 +90,8 @@ private fun emptyInDatabase(db: SearchedDatabase): String {
 @Composable
 fun SearchScreen(
     onFoodSelected: (foodId: Long, foodKind: String) -> Unit,
-    onAddManually: (query: String) -> Unit,
+    onAddToMyFoods: (query: String) -> Unit,
+    onQuickAdd: (query: String) -> Unit,
     viewModel: SearchViewModel = hiltViewModel(),
     addingTo: com.lethio.macros.domain.model.MealType? = null,
 ) {
@@ -102,8 +104,8 @@ fun SearchScreen(
 
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
 
-    // Recents come from the log, so re-read them on resume.
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refreshRecents() }
+    // Foods may have been logged, edited or deleted since this screen was last shown.
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 
     Scaffold(
         topBar = {
@@ -161,10 +163,7 @@ fun SearchScreen(
             // Results are borrowed only when the reader's table had none, so one banner covers
             // the whole list. Above it, so it cannot be scrolled past.
             state.searchedDatabase?.let { db ->
-                val borrowed =
-                    state.results.isNotEmpty() &&
-                        state.results.none { it.provenance?.value == db.source }
-                if (borrowed) {
+                if (state.resultsBorrowed) {
                     Surface(
                         color = MaterialTheme.colorScheme.secondaryContainer,
                         shape = MaterialTheme.shapes.medium,
@@ -251,13 +250,19 @@ fun SearchScreen(
                                         ?: noResults,
                                 icon = Icons.Default.SearchOff,
                             )
-                            // Manual entry for a food search cannot find, prefilled with the query.
+                            // Both are prefilled with the query.
                             if (state.query.isNotBlank()) {
-                                TextButton(
-                                    onClick = { onAddManually(state.query) },
+                                Button(
+                                    onClick = { onAddToMyFoods(state.query) },
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                                 ) {
-                                    Text(stringResource(R.string.add_query_manually, state.query))
+                                    Text(stringResource(R.string.add_to_my_foods))
+                                }
+                                TextButton(
+                                    onClick = { onQuickAdd(state.query) },
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                                ) {
+                                    Text(stringResource(R.string.log_once_quick_add))
                                 }
                             }
                         }

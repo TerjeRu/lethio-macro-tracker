@@ -154,7 +154,6 @@
     <string name="no_results_widen">Søk i alle databaser</string>
     <string name="results_borrowed">Ingenting i %1$s. Viser andre databaser på ditt språk.</string>
     <string name="search_to_get_started">Søk etter en matvare for å komme i gang. Matvarer du registrerer, vises her.</string>
-    <string name="add_query_manually">Legg til «%1$s» manuelt</string>
     <string name="data_sources">Datakilder</string>
     <string name="data_sources_subtitle">Hvor ernæringsdataene kommer fra, og hvilke lisenser som gjelder</string>
     <string name="data_sources_intro">Ernæringsdataene i denne appen kommer fra nasjonale næringsmiddeltabeller og Open Food Facts. Hver kilde oppgis nedenfor i samsvar med publiseringsvilkårene.</string>
@@ -312,4 +311,18 @@
     <string name="clear_entries_note">Alle matoppføringer for denne datoen fjernes. Mål, vekt og lagrede matvarer endres ikke.</string>
     <string name="entries_cleared">Oppføringer fjernet</string>
     <string name="entries_change_failed">Oppføringene kunne ikke endres. Prøv igjen.</string>
+    <string name="my_foods">Min mat</string>
+    <string name="add_a_food">Legg til mat</string>
+    <string name="edit_food">Rediger mat</string>
+    <string name="my_foods_empty">Lagre mat du lager selv, og legg den til i dagboken etter vekt eller porsjon.</string>
+    <string name="values_are">Verdiene er</string>
+    <string name="per_serving">Per porsjon</string>
+    <string name="serving_weight_g">Porsjonens vekt (g)</string>
+    <string name="enter_weight_above_zero">Angi en vekt over null.</string>
+    <string name="per_100g_value">Per 100 g: %1$s</string>
+    <string name="values_too_high">Verdiene er for høye for 100 g mat. Sjekk kaloriene og vekten.</string>
+    <string name="add_to_my_foods">Legg til i Min mat</string>
+    <string name="log_once_quick_add">Registrer én gang med Hurtiglegg til</string>
+    <string name="food_deleted">Maten er slettet</string>
+    <string name="more_options_for_cd">Flere valg for %1$s</string>
 </resources>

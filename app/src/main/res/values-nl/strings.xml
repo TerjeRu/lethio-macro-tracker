@@ -76,7 +76,6 @@
     <string name="no_results_in_database_language">%1$s is in het %2$s. Probeer dat woord in het %2$s.</string>
     <string name="no_results_widen">Alle databases doorzoeken</string>
     <string name="results_borrowed">Niets in %1$s. Andere databases in jouw taal worden getoond.</string>
-    <string name="add_query_manually">“%1$s” handmatig toevoegen</string>
 
     <string name="scan_guide_hint">Houd de barcode horizontaal binnen het kader</string>
     <string name="grant_permission">Toestemming geven</string>
@@ -317,4 +316,18 @@ Je kunt dit in Instellingen weer uitzetten.</string>
     <string name="clear_entries_note">Alle ingevoerde voeding voor deze datum wordt verwijderd. Doelen, gewicht en opgeslagen voeding blijven ongewijzigd.</string>
     <string name="entries_cleared">Invoer gewist</string>
     <string name="entries_change_failed">De invoer kon niet worden gewijzigd. Probeer het opnieuw.</string>
+    <string name="my_foods">Mijn eten</string>
+    <string name="add_a_food">Eten toevoegen</string>
+    <string name="edit_food">Eten bewerken</string>
+    <string name="my_foods_empty">Bewaar eten dat je zelf maakt en voeg het per gewicht of portie toe aan je dagboek.</string>
+    <string name="values_are">Waarden zijn</string>
+    <string name="per_serving">Per portie</string>
+    <string name="serving_weight_g">Portiegewicht (g)</string>
+    <string name="enter_weight_above_zero">Vul een gewicht boven nul in.</string>
+    <string name="per_100g_value">Per 100 g: %1$s</string>
+    <string name="values_too_high">Deze waarden zijn te hoog voor 100 g eten. Controleer de calorieën en het gewicht.</string>
+    <string name="add_to_my_foods">Toevoegen aan Mijn eten</string>
+    <string name="log_once_quick_add">Eenmalig invoeren met Snel toevoegen</string>
+    <string name="food_deleted">Eten verwijderd</string>
+    <string name="more_options_for_cd">Meer opties voor %1$s</string>
 </resources>

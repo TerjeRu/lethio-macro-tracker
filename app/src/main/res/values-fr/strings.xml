@@ -155,7 +155,6 @@
     <string name="no_results_widen">Rechercher dans toutes les bases de données</string>
     <string name="results_borrowed">Rien dans %1$s. Affichage d\'autres bases de données dans votre langue.</string>
     <string name="search_to_get_started">Recherchez un aliment pour commencer. Les aliments que vous enregistrez apparaîtront ici.</string>
-    <string name="add_query_manually">Ajouter « %1$s » manuellement</string>
     <string name="data_sources">Sources de données</string>
     <string name="data_sources_subtitle">D\'où proviennent les données nutritionnelles et sous quelles licences elles sont publiées</string>
     <string name="data_sources_intro">Les données nutritionnelles de cette application proviennent de tables nationales de composition des aliments et d\'Open Food Facts. Chacune est créditée ci-dessous selon les conditions de sa publication.</string>
@@ -314,4 +313,18 @@
     <string name="clear_entries_note">Toutes les entrées alimentaires de cette date seront supprimées. Les objectifs, le poids et les aliments enregistrés restent inchangés.</string>
     <string name="entries_cleared">Entrées effacées</string>
     <string name="entries_change_failed">Impossible de modifier les entrées. Réessayez.</string>
+    <string name="my_foods">Mes aliments</string>
+    <string name="add_a_food">Ajouter un aliment</string>
+    <string name="edit_food">Modifier l\'aliment</string>
+    <string name="my_foods_empty">Enregistrez les plats que vous préparez, puis ajoutez-les à votre journal au poids ou à la portion.</string>
+    <string name="values_are">Les valeurs sont</string>
+    <string name="per_serving">Par portion</string>
+    <string name="serving_weight_g">Poids de la portion (g)</string>
+    <string name="enter_weight_above_zero">Saisissez un poids supérieur à zéro.</string>
+    <string name="per_100g_value">Pour 100 g : %1$s</string>
+    <string name="values_too_high">Ces valeurs sont trop élevées pour 100 g d\'aliment. Vérifiez les calories et le poids.</string>
+    <string name="add_to_my_foods">Ajouter à Mes aliments</string>
+    <string name="log_once_quick_add">Enregistrer une fois avec Ajout rapide</string>
+    <string name="food_deleted">Aliment supprimé</string>
+    <string name="more_options_for_cd">Plus d\'options pour %1$s</string>
 </resources>

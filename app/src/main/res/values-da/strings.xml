@@ -67,7 +67,6 @@
     <string name="no_results_in_database_language">%1$s er skrevet på %2$s. Prøv ordet på %2$s.</string>
     <string name="no_results_widen">Søg i alle databaser</string>
     <string name="results_borrowed">Intet i %1$s. Viser andre databaser på dit sprog.</string>
-    <string name="add_query_manually">Tilføj „%1$s“ manuelt</string>
     <string name="scan_guide_hint">Hold stregkoden vandret inden for rammen</string>
     <string name="grant_permission">Giv tilladelse</string>
     <string name="looking_up_barcode">Slår %1$s op…</string>
@@ -291,4 +290,18 @@ Du kan slå det fra igen i Indstillinger.</string>
     <string name="clear_entries_note">Alle registrerede fødevarer for denne dato fjernes. Mål, vægt og gemte fødevarer ændres ikke.</string>
     <string name="entries_cleared">Poster ryddet</string>
     <string name="entries_change_failed">Posterne kunne ikke ændres. Prøv igen.</string>
+    <string name="my_foods">Min mad</string>
+    <string name="add_a_food">Tilføj mad</string>
+    <string name="edit_food">Rediger mad</string>
+    <string name="my_foods_empty">Gem mad, du selv laver, og føj den til din dagbog efter vægt eller portion.</string>
+    <string name="values_are">Værdierne er</string>
+    <string name="per_serving">Pr. portion</string>
+    <string name="serving_weight_g">Portionens vægt (g)</string>
+    <string name="enter_weight_above_zero">Angiv en vægt over nul.</string>
+    <string name="per_100g_value">Pr. 100 g: %1$s</string>
+    <string name="values_too_high">Værdierne er for høje for 100 g mad. Kontrollér kalorierne og vægten.</string>
+    <string name="add_to_my_foods">Føj til Min mad</string>
+    <string name="log_once_quick_add">Registrér én gang med Hurtig tilføjelse</string>
+    <string name="food_deleted">Maden er slettet</string>
+    <string name="more_options_for_cd">Flere valg for %1$s</string>
 </resources>

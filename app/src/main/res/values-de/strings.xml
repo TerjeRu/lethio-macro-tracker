@@ -154,7 +154,6 @@
     <string name="no_results_widen">Alle Datenbanken durchsuchen</string>
     <string name="results_borrowed">Nichts in %1$s. Es werden andere Datenbanken in deiner Sprache angezeigt.</string>
     <string name="search_to_get_started">Suche nach einem Lebensmittel, um loszulegen. Erfasste Lebensmittel erscheinen hier.</string>
-    <string name="add_query_manually">„%1$s“ manuell hinzufügen</string>
     <string name="data_sources">Datenquellen</string>
     <string name="data_sources_subtitle">Woher die Nährwertdaten stammen und unter welchen Lizenzen sie veröffentlicht werden</string>
     <string name="data_sources_intro">Die Nährwertdaten in dieser App stammen aus nationalen Lebensmitteltabellen und von Open Food Facts. Jede Quelle wird unten gemäß den Bedingungen, unter denen sie veröffentlicht wurde, genannt.</string>
@@ -312,4 +311,18 @@
     <string name="clear_entries_note">Alle Lebensmitteleinträge für dieses Datum werden gelöscht. Ziele, Gewicht und gespeicherte Lebensmittel bleiben unverändert.</string>
     <string name="entries_cleared">Einträge gelöscht</string>
     <string name="entries_change_failed">Einträge konnten nicht geändert werden. Versuche es erneut.</string>
+    <string name="my_foods">Mein Essen</string>
+    <string name="add_a_food">Essen hinzufügen</string>
+    <string name="edit_food">Essen bearbeiten</string>
+    <string name="my_foods_empty">Speichere selbst gemachtes Essen und trage es nach Gewicht oder Portion ins Tagebuch ein.</string>
+    <string name="values_are">Werte gelten</string>
+    <string name="per_serving">Pro Portion</string>
+    <string name="serving_weight_g">Portionsgewicht (g)</string>
+    <string name="enter_weight_above_zero">Gib ein Gewicht über null ein.</string>
+    <string name="per_100g_value">Pro 100 g: %1$s</string>
+    <string name="values_too_high">Diese Werte sind zu hoch für 100 g Essen. Prüfe die Kalorien und das Gewicht.</string>
+    <string name="add_to_my_foods">Zu „Mein Essen“ hinzufügen</string>
+    <string name="log_once_quick_add">Einmalig mit „Schnell hinzufügen“ eintragen</string>
+    <string name="food_deleted">Essen gelöscht</string>
+    <string name="more_options_for_cd">Weitere Optionen für %1$s</string>
 </resources>

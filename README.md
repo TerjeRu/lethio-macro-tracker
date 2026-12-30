@@ -20,8 +20,11 @@ away to delete it, and undo either. Entries can be corrected after logging. Hist
 week or four against your targets, with a one-line summary and exact daily values. Saved
 goals can be edited or deleted for their date range.
 
+My foods holds the food you cook yourself: enter the values per 100 g or per serving, then log
+it by weight or by serving.
+
 The app also supports daily calorie and macro targets, weight tracking, barcode
-scanning, custom foods, portion sizes, and CSV export. The interface is available in English,
+scanning, portion sizes, and CSV export. The interface is available in English,
 Norwegian Bokmål, Swedish, Danish, Finnish, Dutch, German, French, Spanish, European Portuguese,
 and Italian.
 It runs on Android 8.0 (API 26) or later.

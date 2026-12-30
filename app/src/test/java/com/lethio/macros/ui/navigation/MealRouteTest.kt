@@ -19,6 +19,10 @@ class MealRouteTest {
         // name+meal form is exercised on the device instead.
         assertThat(Screen.QuickAdd.createRoute(null, MealType.SNACK))
             .isEqualTo("quick_add?meal=SNACK")
+        assertThat(Screen.MyFoodForm.createRoute()).isEqualTo("my_food_form")
+        assertThat(Screen.MyFoodForm.createRoute(id = 7)).isEqualTo("my_food_form?id=7")
+        assertThat(Screen.MyFoodForm.createRoute(meal = MealType.LUNCH, thenLog = true))
+            .isEqualTo("my_food_form?meal=LUNCH&thenLog=true")
     }
 
     @Test

@@ -67,7 +67,6 @@
     <string name="no_results_in_database_language">%1$s on kirjoitettu kielellä %2$s. Kokeile sanaa kielellä %2$s.</string>
     <string name="no_results_widen">Hae kaikista tietokannoista</string>
     <string name="results_borrowed">Lähteestä %1$s ei löytynyt mitään. Näytetään muita tietokantoja omalla kielelläsi.</string>
-    <string name="add_query_manually">Lisää ”%1$s” käsin</string>
     <string name="scan_guide_hint">Pidä viivakoodi vaakasuorassa kehyksen sisällä</string>
     <string name="grant_permission">Anna lupa</string>
     <string name="looking_up_barcode">Haetaan %1$s…</string>
@@ -291,4 +290,18 @@ Voit poistaa tämän käytöstä uudelleen Asetuksissa.</string>
     <string name="clear_entries_note">Kaikki tämän päivän ruokamerkinnät poistetaan. Tavoitteet, paino ja tallennetut ruoat eivät muutu.</string>
     <string name="entries_cleared">Merkinnät tyhjennetty</string>
     <string name="entries_change_failed">Merkintöjä ei voitu muuttaa. Yritä uudelleen.</string>
+    <string name="my_foods">Omat ruoat</string>
+    <string name="add_a_food">Lisää ruoka</string>
+    <string name="edit_food">Muokkaa ruokaa</string>
+    <string name="my_foods_empty">Tallenna itse tekemäsi ruoka ja lisää se päiväkirjaan painon tai annoksen mukaan.</string>
+    <string name="values_are">Arvot ovat</string>
+    <string name="per_serving">Annosta kohden</string>
+    <string name="serving_weight_g">Annoksen paino (g)</string>
+    <string name="enter_weight_above_zero">Anna nollaa suurempi paino.</string>
+    <string name="per_100g_value">100 g kohden: %1$s</string>
+    <string name="values_too_high">Arvot ovat liian suuret 100 grammalle ruokaa. Tarkista kalorit ja paino.</string>
+    <string name="add_to_my_foods">Lisää omiin ruokiin</string>
+    <string name="log_once_quick_add">Kirjaa kerran pikalisäyksellä</string>
+    <string name="food_deleted">Ruoka poistettu</string>
+    <string name="more_options_for_cd">Lisää vaihtoehtoja: %1$s</string>
 </resources>

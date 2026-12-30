@@ -15,6 +15,7 @@ import com.lethio.macros.domain.model.MeasureUnit
 import com.lethio.macros.domain.model.NutritionBasis
 import com.lethio.macros.domain.model.Serving
 import com.lethio.macros.domain.repository.ActiveDatabase
+import com.lethio.macros.domain.repository.DeletedFood
 import com.lethio.macros.domain.repository.FoodRepository
 import com.lethio.macros.domain.repository.LogRepository
 import java.time.Instant
@@ -302,7 +303,11 @@ class LogEntryViewModelTest {
 
         override suspend fun saveCustomFood(food: Food): FoodRef = error("not used")
 
+        override fun observeMyFoods(): Flow<List<Food>> = error("not used")
+
         override suspend fun deleteCustomFood(ref: FoodRef.Custom) = error("not used")
+
+        override suspend fun restoreCustomFood(deleted: DeletedFood) = error("not used")
 
         override suspend fun activeDatabase(): ActiveDatabase? = null
     }

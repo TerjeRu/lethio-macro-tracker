@@ -6,14 +6,18 @@ import com.lethio.macros.data.toCustomFoodEntity
 import com.lethio.macros.data.toCustomServingEntity
 import com.lethio.macros.data.toDomain
 import com.lethio.macros.data.user.CustomFoodDao
+import com.lethio.macros.data.user.DeletedCustomFood
 import com.lethio.macros.domain.model.Food
 import com.lethio.macros.domain.model.FoodRef
 import com.lethio.macros.domain.repository.ActiveDatabase
+import com.lethio.macros.domain.repository.DeletedFood
 import com.lethio.macros.domain.repository.FoodRepository
 import java.time.Instant
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 
 @Singleton
 class FoodRepositoryImpl
@@ -256,7 +260,14 @@ constructor(
         return ActiveDatabase(source, foodLanguages(source))
     }
 
-    override suspend fun deleteCustomFood(ref: FoodRef.Custom) {
-        customFoodDao.getById(ref.id)?.let { customFoodDao.delete(it) }
-    }
+    override fun observeMyFoods(): Flow<List<Food>> =
+        customFoodDao.observeTyped().map { rows ->
+            rows.map { it.food.toDomain(it.servings.sortedBy { serving -> serving.sortOrder }) }
+        }
+
+    override suspend fun deleteCustomFood(ref: FoodRef.Custom): DeletedFood? =
+        customFoodDao.deleteWithFavorite(ref.id)
+
+    override suspend fun restoreCustomFood(deleted: DeletedFood) =
+        customFoodDao.restore(deleted as DeletedCustomFood)
 }

@@ -10,11 +10,13 @@ import androidx.room.Update
 import androidx.room.Upsert
 import com.lethio.macros.data.user.entity.CustomFoodEntity
 import com.lethio.macros.data.user.entity.CustomFoodServingEntity
+import com.lethio.macros.data.user.entity.CustomFoodWithServings
 import com.lethio.macros.data.user.entity.DailyLogEntity
 import com.lethio.macros.data.user.entity.FavoriteEntity
 import com.lethio.macros.data.user.entity.GoalsEntity
 import com.lethio.macros.data.user.entity.ProfileEntity
 import com.lethio.macros.data.user.entity.WeightEntryEntity
+import com.lethio.macros.domain.repository.DeletedFood
 import kotlinx.coroutines.flow.Flow
 
 internal const val DIARY_HISTORY_TOTALS_SQL =
@@ -71,15 +73,28 @@ interface DailyLogDao {
     /**
      * Distinct recently logged foods, most recent first. Relies on SQLite's bare-column rule: with
      * a single `MAX()` in the select list, the other columns come from the row holding the maximum.
+     *
+     * A custom food is one food whatever it was called when logged: it appears once, under its
+     * current name, and is left out once deleted.
      */
     @Query(
         """
-        SELECT * FROM daily_logs
+        SELECT id, log_date, meal_type, food_ref_kind, food_ref_id,
+               CASE WHEN food_ref_kind = 'custom'
+                    THEN (SELECT name FROM custom_foods WHERE custom_foods.id = food_ref_id)
+                    ELSE food_name END AS food_name,
+               brand, quantity, unit_label, grams, nutrition_basis,
+               basis_amount, nutrition_metadata, calories, protein_g,
+               fat_g, carbs_g, created_at, updated_at
+        FROM daily_logs
         WHERE id IN (
             SELECT id FROM (
                 SELECT id, MAX(created_at)
                 FROM daily_logs
-                GROUP BY food_ref_kind, food_ref_id, food_name
+                WHERE food_ref_kind != 'custom'
+                   OR food_ref_id IN (SELECT id FROM custom_foods)
+                GROUP BY food_ref_kind, food_ref_id,
+                         CASE WHEN food_ref_kind = 'custom' THEN '' ELSE food_name END
             )
         )
         ORDER BY created_at DESC
@@ -297,6 +312,11 @@ interface CustomFoodDao {
     @Query("SELECT * FROM custom_food_servings WHERE food_id = :foodId ORDER BY sort_order")
     suspend fun servingsFor(foodId: Long): List<CustomFoodServingEntity>
 
+    /** Foods the user typed in. Those saved from a dataset lookup carry its name in `source`. */
+    @Transaction
+    @Query("SELECT * FROM custom_foods WHERE source IS NULL ORDER BY name_folded, id")
+    fun observeTyped(): Flow<List<CustomFoodWithServings>>
+
     @Query("SELECT * FROM custom_foods ORDER BY name")
     suspend fun getAllForExport(): List<CustomFoodEntity>
 
@@ -311,6 +331,43 @@ interface CustomFoodDao {
 
     @Delete suspend fun delete(food: CustomFoodEntity)
 
+    @Query("SELECT * FROM favorites WHERE food_ref_kind = 'custom' AND food_ref_id = :foodId")
+    suspend fun favoriteFor(foodId: Long): FavoriteEntity?
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertFavorite(favorite: FavoriteEntity)
+
+    @Query("DELETE FROM favorites WHERE food_ref_kind = 'custom' AND food_ref_id = :foodId")
+    suspend fun deleteFavoriteFor(foodId: Long)
+
+    @Query(
+        """
+        UPDATE favorites SET food_name = :name, brand = :brand
+        WHERE food_ref_kind = 'custom' AND food_ref_id = :foodId
+        """
+    )
+    suspend fun renameFavoriteFor(foodId: Long, name: String, brand: String?)
+
+    /** Removes the food, its servings and its favourite, returning them for [restore]. */
+    @Transaction
+    suspend fun deleteWithFavorite(foodId: Long): DeletedCustomFood? {
+        val food = getById(foodId) ?: return null
+        val deleted = DeletedCustomFood(food, servingsFor(foodId), favoriteFor(foodId))
+        deleteFavoriteFor(foodId)
+        deleteServingsFor(foodId)
+        delete(food)
+        return deleted
+    }
+
+    /** Puts a deleted food back as it was, ids and timestamps included. */
+    @Transaction
+    suspend fun restore(deleted: DeletedCustomFood) {
+        insert(deleted.food)
+        if (deleted.servings.isNotEmpty()) insertServings(deleted.servings)
+        deleted.favorite?.let { insertFavorite(it) }
+    }
+
+    /** Saves the food and its servings, and keeps the name shown in Favorites in step. */
     @Transaction
     suspend fun upsertWithServings(
         food: CustomFoodEntity,
@@ -321,6 +378,14 @@ interface CustomFoodDao {
         if (servings.isNotEmpty()) {
             insertServings(servings.map { it.copy(id = 0, foodId = id) })
         }
+        renameFavoriteFor(id, food.name, food.brand)
         return id
     }
 }
+
+/** Everything a custom food's deletion removed. */
+data class DeletedCustomFood(
+    val food: CustomFoodEntity,
+    val servings: List<CustomFoodServingEntity>,
+    val favorite: FavoriteEntity?,
+) : DeletedFood

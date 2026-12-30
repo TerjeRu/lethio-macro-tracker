@@ -37,12 +37,16 @@ class SearchViewModelTest {
             updatedAt = Instant.EPOCH,
         )
 
-    private class Foods(val rows: List<Food>) : FoodRepository {
+    private class Foods(var rows: List<Food>) : FoodRepository {
         var searches = 0
+        var database: ActiveDatabase? = null
+        var searchDelay = 0L
 
         override suspend fun search(query: String, limit: Int): List<Food> {
             searches++
-            return rows
+            val found = rows
+            delay(searchDelay)
+            return found
         }
 
         override suspend fun findByBarcode(barcode: String): Food? = null
@@ -51,9 +55,13 @@ class SearchViewModelTest {
 
         override suspend fun saveCustomFood(food: Food): FoodRef = error("No save expected")
 
+        override fun observeMyFoods(): Flow<List<Food>> = error("not used")
+
         override suspend fun deleteCustomFood(ref: FoodRef.Custom) = error("No delete expected")
 
-        override suspend fun activeDatabase(): ActiveDatabase? = null
+        override suspend fun restoreCustomFood(deleted: DeletedFood) = error("not used")
+
+        override suspend fun activeDatabase(): ActiveDatabase? = database
     }
 
     private class Logs : LogRepository {
@@ -146,6 +154,62 @@ class SearchViewModelTest {
                 .inOrder()
             assertThat(foods.searches).isEqualTo(1)
             assertThat(logs.subscriptions).isEqualTo(1)
+        }
+
+    @Test
+    fun returningToSearchDropsADeletedFoodAndFollowsTheDatabase() =
+        runBlocking<Unit>(Dispatchers.Main) {
+            val mine = food(1).copy(ref = FoodRef.Custom(1), provenance = DataSource.USER)
+            val other = food(2).copy(provenance = DataSource.COFID)
+            val foods = Foods(listOf(mine, other))
+            foods.database = ActiveDatabase("cofid", listOf("en"))
+            val model = SearchViewModel(foods, Logs(), SettingsManager(context))
+            model.refresh()
+            assertThat(foods.searches).isEqualTo(0)
+            model.onQueryChanged("milk")
+            awaitCondition { model.state.value.hasSearched }
+            assertThat(model.state.value.resultsBorrowed).isFalse()
+
+            foods.rows = listOf(other)
+            foods.database = ActiveDatabase("usda", listOf("en"))
+            model.refresh()
+            awaitCondition { model.state.value.results == listOf(other) }
+
+            assertThat(model.state.value.searchedDatabase?.source).isEqualTo("usda")
+            assertThat(model.state.value.resultsBorrowed).isTrue()
+        }
+
+    @Test
+    fun aFoodOfOnesOwnIsNotCalledBorrowed() {
+        val mine = food(1).copy(ref = FoodRef.Custom(1), provenance = DataSource.USER)
+        val state =
+            SearchUiState(
+                results = listOf(mine),
+                searchedDatabase = SearchedDatabase("cofid", listOf("en")),
+            )
+
+        assertThat(state.resultsBorrowed).isFalse()
+    }
+
+    @Test
+    fun typingDuringARefreshWins() =
+        runBlocking<Unit>(Dispatchers.Main) {
+            val foods = Foods(listOf(food(1)))
+            val model = SearchViewModel(foods, Logs(), SettingsManager(context))
+            model.onQueryChanged("milk")
+            awaitCondition { model.state.value.hasSearched }
+
+            foods.searchDelay = 400
+            foods.rows = listOf(food(2))
+            model.refresh()
+            delay(50)
+            foods.searchDelay = 0
+            foods.rows = listOf(food(3))
+            model.onQueryChanged("milks")
+            delay(700)
+
+            assertThat(model.state.value.results).containsExactly(food(3))
+            assertThat(model.state.value.isSearching).isFalse()
         }
 
     @Test

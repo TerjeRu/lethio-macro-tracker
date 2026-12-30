@@ -9,6 +9,7 @@ import com.lethio.macros.data.off.OffLookupService
 import com.lethio.macros.domain.model.Food
 import com.lethio.macros.domain.model.FoodRef
 import com.lethio.macros.domain.repository.ActiveDatabase
+import com.lethio.macros.domain.repository.DeletedFood
 import com.lethio.macros.domain.repository.FoodRepository
 import com.lethio.macros.ui.product.AddProductUiState
 import kotlinx.coroutines.CancellationException
@@ -16,6 +17,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
@@ -98,7 +100,11 @@ class ScannerViewModelTest {
 
         override suspend fun getByRef(ref: FoodRef): Food? = null
 
-        override suspend fun deleteCustomFood(ref: FoodRef.Custom) = Unit
+        override fun observeMyFoods(): Flow<List<Food>> = error("not used")
+
+        override suspend fun deleteCustomFood(ref: FoodRef.Custom) = null
+
+        override suspend fun restoreCustomFood(deleted: DeletedFood) = error("not used")
 
         override suspend fun activeDatabase(): ActiveDatabase? = null
     }

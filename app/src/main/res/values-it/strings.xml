@@ -155,7 +155,6 @@
     <string name="no_results_widen">Cerca in tutti i database</string>
     <string name="results_borrowed">Nulla in %1$s. Vengono mostrati altri database nella tua lingua.</string>
     <string name="search_to_get_started">Cerca un alimento per iniziare. Gli alimenti registrati appariranno qui.</string>
-    <string name="add_query_manually">Aggiungi «%1$s» manualmente</string>
     <string name="data_sources">Fonti dei dati</string>
     <string name="data_sources_subtitle">Da dove provengono i dati nutrizionali e con quali licenze sono pubblicati</string>
     <string name="data_sources_intro">I dati nutrizionali di questa app provengono da tabelle nazionali di composizione degli alimenti e da Open Food Facts. Ciascuna fonte è citata di seguito secondo i termini con cui è pubblicata.</string>
@@ -314,4 +313,18 @@
     <string name="clear_entries_note">Tutte le voci alimentari di questa data saranno eliminate. Obiettivi, peso e alimenti salvati restano invariati.</string>
     <string name="entries_cleared">Voci cancellate</string>
     <string name="entries_change_failed">Impossibile modificare le voci. Riprova.</string>
+    <string name="my_foods">I miei cibi</string>
+    <string name="add_a_food">Aggiungi un cibo</string>
+    <string name="edit_food">Modifica cibo</string>
+    <string name="my_foods_empty">Salva il cibo che prepari e aggiungilo al diario per peso o porzione.</string>
+    <string name="values_are">I valori sono</string>
+    <string name="per_serving">Per porzione</string>
+    <string name="serving_weight_g">Peso della porzione (g)</string>
+    <string name="enter_weight_above_zero">Inserisci un peso maggiore di zero.</string>
+    <string name="per_100g_value">Per 100 g: %1$s</string>
+    <string name="values_too_high">Questi valori sono troppo alti per 100 g di cibo. Controlla le calorie e il peso.</string>
+    <string name="add_to_my_foods">Aggiungi ai miei cibi</string>
+    <string name="log_once_quick_add">Registra una volta con Aggiunta rapida</string>
+    <string name="food_deleted">Cibo eliminato</string>
+    <string name="more_options_for_cd">Altre opzioni per %1$s</string>
 </resources>

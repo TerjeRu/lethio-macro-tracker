@@ -17,6 +17,8 @@ import com.lethio.macros.ui.goals.GoalsViewModel
 import com.lethio.macros.ui.goals.SavedGoalsScreen
 import com.lethio.macros.ui.log.LogEntryScreen
 import com.lethio.macros.ui.log.QuickAddScreen
+import com.lethio.macros.ui.myfoods.MyFoodFormScreen
+import com.lethio.macros.ui.myfoods.MyFoodsScreen
 import com.lethio.macros.ui.product.AddProductScreen
 import com.lethio.macros.ui.scanner.ScannerScreen
 import com.lethio.macros.ui.search.SearchScreen
@@ -125,10 +127,55 @@ fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) 
                 onFoodSelected = { foodId, source ->
                     navController.navigate(Screen.LogEntry.createRoute(foodId, source, meal))
                 },
-                onAddManually = { query ->
+                onAddToMyFoods = { query ->
+                    navController.navigate(
+                        Screen.MyFoodForm.createRoute(name = query, meal = meal, thenLog = true)
+                    )
+                },
+                onQuickAdd = { query ->
                     navController.navigate(Screen.QuickAdd.createRoute(query, meal))
                 },
                 addingTo = meal,
+            )
+        }
+
+        composable(Screen.MyFoods.route) {
+            MyFoodsScreen(
+                onLog = { foodId, source ->
+                    navController.navigate(Screen.LogEntry.createRoute(foodId, source))
+                },
+                onAdd = { navController.navigate(Screen.MyFoodForm.createRoute()) },
+                onEdit = { navController.navigate(Screen.MyFoodForm.createRoute(id = it)) },
+            )
+        }
+
+        composable(
+            Screen.MyFoodForm.route,
+            arguments =
+                listOf("id", "name", "meal", "thenLog").map {
+                    navArgument(it) {
+                        type = NavType.StringType
+                        nullable = true
+                        defaultValue = null
+                    }
+                },
+        ) { entry ->
+            val meal = entry.arguments?.getString("meal")?.let(::mealOrNull)
+            val thenLog = entry.arguments?.getString("thenLog") == "true"
+            MyFoodFormScreen(
+                onSaved = { ref ->
+                    val id = ref.id
+                    if (thenLog && id != null) {
+                        navController.navigate(
+                            Screen.LogEntry.createRoute(id, ref.kind.value, meal)
+                        ) {
+                            popUpTo(Screen.MyFoodForm.route) { inclusive = true }
+                        }
+                    } else {
+                        navController.popBackStack()
+                    }
+                },
+                onNavigateBack = { navController.popBackStack() },
             )
         }
 

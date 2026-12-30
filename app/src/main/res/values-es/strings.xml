@@ -155,7 +155,6 @@
     <string name="no_results_widen">Buscar en todas las bases de datos</string>
     <string name="results_borrowed">Nada en %1$s. Se muestran otras bases de datos en tu idioma.</string>
     <string name="search_to_get_started">Busca un alimento para empezar. Los alimentos que registres aparecerán aquí.</string>
-    <string name="add_query_manually">Añadir «%1$s» manualmente</string>
     <string name="data_sources">Fuentes de datos</string>
     <string name="data_sources_subtitle">De dónde proceden los datos nutricionales y con qué licencias se publican</string>
     <string name="data_sources_intro">Los datos nutricionales de esta aplicación proceden de tablas nacionales de composición de alimentos y de Open Food Facts. Cada una se acredita a continuación según los términos en los que se publica.</string>
@@ -314,4 +313,18 @@
     <string name="clear_entries_note">Se eliminarán todas las entradas de alimentos de esta fecha. Los objetivos, el peso y los alimentos guardados no cambian.</string>
     <string name="entries_cleared">Entradas borradas</string>
     <string name="entries_change_failed">No se han podido cambiar las entradas. Vuelve a intentarlo.</string>
+    <string name="my_foods">Mis alimentos</string>
+    <string name="add_a_food">Añadir alimento</string>
+    <string name="edit_food">Editar alimento</string>
+    <string name="my_foods_empty">Guarda la comida que preparas y añádela a tu diario por peso o por porción.</string>
+    <string name="values_are">Los valores son</string>
+    <string name="per_serving">Por porción</string>
+    <string name="serving_weight_g">Peso de la porción (g)</string>
+    <string name="enter_weight_above_zero">Introduce un peso mayor que cero.</string>
+    <string name="per_100g_value">Por 100 g: %1$s</string>
+    <string name="values_too_high">Estos valores son demasiado altos para 100 g de comida. Revisa las calorías y el peso.</string>
+    <string name="add_to_my_foods">Añadir a Mis alimentos</string>
+    <string name="log_once_quick_add">Registrar una vez con Añadir rápido</string>
+    <string name="food_deleted">Alimento eliminado</string>
+    <string name="more_options_for_cd">Más opciones para %1$s</string>
 </resources>

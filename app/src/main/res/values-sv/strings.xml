@@ -154,7 +154,6 @@
     <string name="no_results_widen">Sök i alla databaser</string>
     <string name="results_borrowed">Inget i %1$s. Visar andra databaser på ditt språk.</string>
     <string name="search_to_get_started">Sök efter ett livsmedel för att komma igång. Livsmedel du loggar visas här.</string>
-    <string name="add_query_manually">Lägg till ”%1$s” manuellt</string>
     <string name="data_sources">Datakällor</string>
     <string name="data_sources_subtitle">Varifrån näringsuppgifterna kommer och vilka licenser som gäller</string>
     <string name="data_sources_intro">Näringsuppgifterna i den här appen kommer från nationella livsmedelstabeller och Open Food Facts. Varje källa anges nedan enligt de villkor som gäller för publiceringen.</string>
@@ -312,4 +311,18 @@
     <string name="clear_entries_note">Alla matposter för detta datum tas bort. Mål, vikt och sparade livsmedel ändras inte.</string>
     <string name="entries_cleared">Poster rensade</string>
     <string name="entries_change_failed">Posterna kunde inte ändras. Försök igen.</string>
+    <string name="my_foods">Min mat</string>
+    <string name="add_a_food">Lägg till mat</string>
+    <string name="edit_food">Redigera mat</string>
+    <string name="my_foods_empty">Spara mat du lagar själv och lägg till den i dagboken efter vikt eller portion.</string>
+    <string name="values_are">Värdena är</string>
+    <string name="per_serving">Per portion</string>
+    <string name="serving_weight_g">Portionens vikt (g)</string>
+    <string name="enter_weight_above_zero">Ange en vikt över noll.</string>
+    <string name="per_100g_value">Per 100 g: %1$s</string>
+    <string name="values_too_high">Värdena är för höga för 100 g mat. Kontrollera kalorierna och vikten.</string>
+    <string name="add_to_my_foods">Lägg till i Min mat</string>
+    <string name="log_once_quick_add">Logga en gång med Snabbtillägg</string>
+    <string name="food_deleted">Maten har tagits bort</string>
+    <string name="more_options_for_cd">Fler alternativ för %1$s</string>
 </resources>

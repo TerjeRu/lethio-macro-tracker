@@ -20,12 +20,14 @@ import com.lethio.macros.data.user.LogRepositoryImpl
 import com.lethio.macros.data.user.UserDatabase
 import com.lethio.macros.domain.model.*
 import com.lethio.macros.domain.repository.ActiveDatabase
+import com.lethio.macros.domain.repository.DeletedFood
 import com.lethio.macros.domain.repository.FoodRepository
 import com.lethio.macros.ui.theme.LethioTheme
 import java.time.*
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -188,7 +190,11 @@ class DateContextFlowTest {
 
         override suspend fun saveCustomFood(food: Food): FoodRef = error("not used")
 
+        override fun observeMyFoods(): Flow<List<Food>> = error("not used")
+
         override suspend fun deleteCustomFood(ref: FoodRef.Custom) = error("not used")
+
+        override suspend fun restoreCustomFood(deleted: DeletedFood) = error("not used")
 
         override suspend fun activeDatabase(): ActiveDatabase? = null
     }

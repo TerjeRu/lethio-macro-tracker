@@ -173,11 +173,12 @@ class MainActivity : ComponentActivity() {
                                 } == true
                             }
 
+                    // One label size for all tabs, kept while the bar is hidden; see FitText.
+                    val labelScale = remember { mutableFloatStateOf(1f) }
+
                     Scaffold(
                         bottomBar = {
                             if (showBottomBar) {
-                                // One label size for all tabs; see FitText.
-                                val labelScale = remember { mutableFloatStateOf(1f) }
                                 NavigationBar {
                                     bottomNavItems.forEach { item ->
                                         val selected =
@@ -190,7 +191,7 @@ class MainActivity : ComponentActivity() {
                                             icon = { Icon(item.icon, contentDescription = label) },
                                             // Shrinks to fit rather than breaking a long label
                                             // mid-word.
-                                            label = { FitText(label, labelScale) },
+                                            label = { FitText(label, labelScale, minScale = 0.3f) },
                                             selected = selected,
                                             onClick = {
                                                 navController.navigate(item.screen.tabRoute) {

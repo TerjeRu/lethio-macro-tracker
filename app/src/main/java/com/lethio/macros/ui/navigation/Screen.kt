@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.FitnessCenter
+import androidx.compose.material.icons.filled.RiceBowl
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Today
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -61,6 +62,30 @@ sealed class Screen(val route: String) {
                 .let { if (it.isEmpty()) "quick_add" else "quick_add?" + it.joinToString("&") }
     }
 
+    data object MyFoods : Screen("my_foods")
+
+    /**
+     * Creating a food, or editing the one with [id]. [thenLog] goes on to logging the saved food,
+     * to [meal] when one was chosen; otherwise saving returns to the list.
+     */
+    data object MyFoodForm :
+        Screen("my_food_form?id={id}&name={name}&meal={meal}&thenLog={thenLog}") {
+        fun createRoute(
+            id: Long? = null,
+            name: String? = null,
+            meal: com.lethio.macros.domain.model.MealType? = null,
+            thenLog: Boolean = false,
+        ): String =
+            listOfNotNull(
+                    id?.let { "id=$it" },
+                    name?.takeIf { it.isNotBlank() }?.let { "name=${Uri.encode(it)}" },
+                    meal?.let { "meal=${it.name}" },
+                    if (thenLog) "thenLog=true" else null,
+                )
+                .joinToString("&")
+                .let { if (it.isEmpty()) "my_food_form" else "my_food_form?$it" }
+    }
+
     /**
      * Entering a product for a barcode that missed. [offMissing] says Open Food Facts answered "not
      * found", which gates the contribution offer; it travels in the route so the screen never asks
@@ -87,5 +112,6 @@ val bottomNavItems =
         BottomNavItem(Screen.Diary, R.string.nav_diary, Icons.Default.Today),
         BottomNavItem(Screen.Search, R.string.nav_search, Icons.Default.Search),
         BottomNavItem(Screen.Scanner, R.string.nav_scan, Icons.Default.CameraAlt),
+        BottomNavItem(Screen.MyFoods, R.string.my_foods, Icons.Default.RiceBowl),
         BottomNavItem(Screen.Goals, R.string.nav_goals, Icons.Default.FitnessCenter),
     )

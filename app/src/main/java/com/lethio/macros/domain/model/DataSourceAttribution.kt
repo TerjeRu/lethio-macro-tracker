@@ -149,8 +149,8 @@ data class DataSourceAttribution(
                     source = DataSource.FRIDA,
                     shortLabel = "Frida",
                     title = "Frida — Danish Food Composition Database, version 6.1",
-                    // DTU publishes terms requiring source credit, not a named licence.
-                    licence = "Free use with source credit — no formal licence grant",
+                    licence = "CC BY 4.0 — DTU Food Institute",
+                    licenceUrl = "https://creativecommons.org/licenses/by/4.0/",
                     required =
                         "© The Danish Food Composition Database " +
                             "(http://fcdb.fooddata.dk), version 6.1, May 2026.",
@@ -201,7 +201,7 @@ data class DataSourceAttribution(
                     required =
                         "Instituto Nacional de Saúde Doutor Ricardo Jorge, I. P.- INSA. " +
                             "Tabela da Composição de Alimentos, v 7.1 [base de dados online]. " +
-                            "Lisboa. 2026, [data de consulta: 2026-08-23]. " +
+                            "Lisboa. 2026, [consult. 2026-08-23]. " +
                             "Disponível em: https://portfir.insa.min-saude.pt/pt/",
                     url = "https://portfir.insa.min-saude.pt/pt/",
                 ),

@@ -70,6 +70,17 @@ object NutritionPlausibility {
     }
 
     /**
+     * More energy or macronutrient than 100 g can hold. Unlike [isWithinBounds] this accepts a zero
+     * energy figure, so it can judge numbers a person is still typing.
+     */
+    fun isTooHigh(macros: Macros): Boolean {
+        val each = listOf(macros.proteinG, macros.fatG, macros.carbsG)
+        return macros.calories > KCAL_RANGE.endInclusive ||
+            each.any { it > MACRO_RANGE.endInclusive } ||
+            each.sum() > MACRO_SUM_MAX
+    }
+
+    /**
      * Bounds first, then Atwater: an out-of-range figure is meaningless input to the energy check.
      */
     fun isPlausible(macros: Macros): Boolean =

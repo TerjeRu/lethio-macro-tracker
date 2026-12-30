@@ -34,6 +34,17 @@ data class SearchUiState(
 ) {
     val showingShortcuts: Boolean
         get() = query.isBlank()
+
+    /**
+     * True when the reader's own table had nothing and other tables filled in. Foods they made
+     * themselves belong to no table and do not count.
+     */
+    val resultsBorrowed: Boolean
+        get() {
+            val source = searchedDatabase?.source ?: return false
+            val bundled = results.filter { it.ref is FoodRef.Bundled }
+            return bundled.isNotEmpty() && bundled.none { it.provenance?.value == source }
+        }
 }
 
 data class SearchedDatabase(val source: String, val languages: List<String>)
@@ -81,6 +92,30 @@ constructor(
         }
     }
 
+    /** Re-reads everything another screen may have changed, a finished search included. */
+    fun refresh() {
+        refreshRecents()
+        val shown = _state.value
+        if (!shown.hasSearched || shown.isSearching) return
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch { runSearch(shown.query) }
+    }
+
+    private suspend fun runSearch(query: String) {
+        val results = foodRepository.search(query)
+        // For the empty state and the borrowed banner; settings and a cached map, no query.
+        val database =
+            foodRepository.activeDatabase()?.let { SearchedDatabase(it.source, it.languages) }
+        unboostedResults = results
+        _state.value =
+            _state.value.copy(
+                results = boostKnownFoods(results),
+                searchedDatabase = database,
+                isSearching = false,
+                hasSearched = true,
+            )
+    }
+
     fun onQueryChanged(query: String) {
         _state.value = _state.value.copy(query = query)
         searchJob?.cancel()
@@ -96,21 +131,7 @@ constructor(
             viewModelScope.launch {
                 delay(DEBOUNCE_MS)
                 _state.value = _state.value.copy(isSearching = true)
-                unboostedResults = foodRepository.search(query)
-                _state.value =
-                    _state.value.copy(
-                        results = boostKnownFoods(unboostedResults),
-                        isSearching = false,
-                        hasSearched = true,
-                    )
-                // For the empty state and the borrowed banner; settings and a cached map, no query.
-                _state.value =
-                    _state.value.copy(
-                        searchedDatabase =
-                            foodRepository.activeDatabase()?.let {
-                                SearchedDatabase(it.source, it.languages)
-                            }
-                    )
+                runSearch(query)
             }
     }
 

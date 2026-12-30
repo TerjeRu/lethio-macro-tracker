@@ -26,7 +26,16 @@ interface FoodRepository {
 
     suspend fun saveCustomFood(food: Food): FoodRef
 
-    suspend fun deleteCustomFood(ref: FoodRef.Custom)
+    /** The foods the user typed in, by name. Foods saved from an online lookup are not included. */
+    fun observeMyFoods(): Flow<List<Food>>
+
+    /**
+     * Deletes the food and its favourite; diary entries keep their own copy of the numbers. Returns
+     * what [restoreCustomFood] needs for undo, or null if the food was already gone.
+     */
+    suspend fun deleteCustomFood(ref: FoodRef.Custom): DeletedFood?
+
+    suspend fun restoreCustomFood(deleted: DeletedFood)
 
     /**
      * The generic database search is restricted to, or null when it covers every generic source (a
@@ -34,6 +43,9 @@ interface FoodRepository {
      */
     suspend fun activeDatabase(): ActiveDatabase?
 }
+
+/** A deleted food held for undo. Opaque: only the repository that made it can restore it. */
+interface DeletedFood
 
 interface LogRepository {
     fun observeDay(date: LocalDate): Flow<DayLog>

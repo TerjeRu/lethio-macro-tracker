@@ -1,10 +1,12 @@
 package com.lethio.macros.data.user.entity
 
 import androidx.room.ColumnInfo
+import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import androidx.room.Relation
 
 /**
  * Daily targets, versioned by the date they take effect, so editing a target never rescores past
@@ -139,4 +141,10 @@ data class CustomFoodServingEntity(
     val grams: Double,
     @ColumnInfo(name = "is_default") val isDefault: Boolean = false,
     @ColumnInfo(name = "sort_order") val sortOrder: Int = 0,
+)
+
+data class CustomFoodWithServings(
+    @Embedded val food: CustomFoodEntity,
+    @Relation(parentColumn = "id", entityColumn = "food_id")
+    val servings: List<CustomFoodServingEntity>,
 )

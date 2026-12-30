@@ -28,7 +28,11 @@ fun FitText(
     val scale = sharedScale.floatValue
     Text(
         text = text,
-        style = style.copy(fontSize = style.fontSize * scale),
+        style =
+            style.copy(
+                fontSize = style.fontSize * scale,
+                letterSpacing = style.letterSpacing * scale * scale,
+            ),
         maxLines = 1,
         softWrap = false,
         modifier = modifier.drawWithContent { if (settled) drawContent() },

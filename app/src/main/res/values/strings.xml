@@ -88,8 +88,6 @@
     <string name="no_results_widen">Search all databases</string>
     <!-- Results borrowed from another table in the reader's language. %1$s is the reader's own database. -->
     <string name="results_borrowed">Nothing in %1$s. Showing other databases in your language.</string>
-    <!-- Manual entry for a food search could not find. %1$s is the failed query. -->
-    <string name="add_query_manually">Add “%1$s” manually</string>
 
     <!-- Scanner screen -->
     <string name="scan_guide_hint">Hold the barcode level inside the frame</string>
@@ -352,4 +350,20 @@ You can turn this off again in Settings.</string>
     <string name="clear_entries_note">All food entries for this date will be removed. Goals, weight and saved foods are unchanged.</string>
     <string name="entries_cleared">Entries cleared</string>
     <string name="entries_change_failed">Entries could not be changed. Try again.</string>
+
+    <!-- My foods -->
+    <string name="my_foods">My foods</string>
+    <string name="add_a_food">Add a food</string>
+    <string name="edit_food">Edit food</string>
+    <string name="my_foods_empty">Save food you make yourself, then add it to your diary by weight or serving.</string>
+    <string name="values_are">Values are</string>
+    <string name="per_serving">Per serving</string>
+    <string name="serving_weight_g">Serving weight (g)</string>
+    <string name="enter_weight_above_zero">Enter a weight above zero.</string>
+    <string name="per_100g_value">Per 100 g: %1$s</string>
+    <string name="values_too_high">These values are too high for 100 g of food. Check the calories and the weight.</string>
+    <string name="add_to_my_foods">Add to My foods</string>
+    <string name="log_once_quick_add">Log once with Quick Add</string>
+    <string name="food_deleted">Food deleted</string>
+    <string name="more_options_for_cd">More options for %1$s</string>
 </resources>
